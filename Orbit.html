@@ -129,15 +129,6 @@
             100% { transform: scale(1.8); opacity: 0; }
         }
 
-        .pulse-ring::after {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            border-radius: inherit;
-            border: 2px solid currentColor;
-            animation: pulse-ring 2s ease-out infinite;
-        }
-
         .grid-bg {
             background-image:
                 linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
@@ -268,6 +259,11 @@
         input::placeholder {
             color: rgba(255,255,255,0.3);
         }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body class="font-sans text-white antialiased overflow-x-hidden">
@@ -296,7 +292,7 @@
                 <nav class="hidden md:flex items-center gap-1">
                     <a href="#mission" class="px-4 py-2 text-sm text-white/50 hover:text-white transition-colors duration-200 rounded-lg hover:bg-white/[0.03]">Mission</a>
                     <a href="#models" class="px-4 py-2 text-sm text-white/50 hover:text-white transition-colors duration-200 rounded-lg hover:bg-white/[0.03]">Models</a>
-                    <a href="https://github.com" target="_blank" class="px-4 py-2 text-sm text-white/50 hover:text-white transition-colors duration-200 rounded-lg hover:bg-white/[0.03] flex items-center gap-1.5">
+                    <a href="https://github.com/1ivihaandwivedi-lab/Orbit-1B-Agent" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm text-white/50 hover:text-white transition-colors duration-200 rounded-lg hover:bg-white/[0.03] flex items-center gap-1.5">
                         GitHub
                         <iconify-icon icon="lucide:arrow-up-right" width="13" class="opacity-50"></iconify-icon>
                     </a>
@@ -317,7 +313,7 @@
             <div class="px-5 py-4 flex flex-col gap-1">
                 <a href="#mission" class="px-4 py-3 text-sm text-white/60 hover:text-white transition-colors rounded-lg hover:bg-white/[0.03]" onclick="closeMobileMenu()">Mission</a>
                 <a href="#models" class="px-4 py-3 text-sm text-white/60 hover:text-white transition-colors rounded-lg hover:bg-white/[0.03]" onclick="closeMobileMenu()">Models</a>
-                <a href="https://github.com" target="_blank" class="px-4 py-3 text-sm text-white/60 hover:text-white transition-colors rounded-lg hover:bg-white/[0.03] flex items-center gap-1.5">GitHub <iconify-icon icon="lucide:arrow-up-right" width="13" class="opacity-50"></iconify-icon></a>
+                <a href="https://github.com/1ivihaandwivedi-lab/Orbit-1B-Agent" target="_blank" rel="noopener noreferrer" class="px-4 py-3 text-sm text-white/60 hover:text-white transition-colors rounded-lg hover:bg-white/[0.03] flex items-center gap-1.5">GitHub <iconify-icon icon="lucide:arrow-up-right" width="13" class="opacity-50"></iconify-icon></a>
                 <a href="#waitlist" class="mt-2 btn-primary px-5 py-3 rounded-full text-sm font-semibold text-white text-center" onclick="closeMobileMenu()">Join Waitlist</a>
             </div>
         </div>
@@ -360,7 +356,7 @@
                     Get Free Credits
                     <iconify-icon icon="lucide:zap" width="16"></iconify-icon>
                 </a>
-                <a href="https://github.com" target="_blank" class="btn-secondary px-8 py-4 rounded-full text-sm font-semibold text-white/80 w-full sm:w-auto text-center flex items-center justify-center gap-2">
+                <a href="https://github.com/1ivihaandwivedi-lab/Orbit-1B-Agent" target="_blank" rel="noopener noreferrer" class="btn-secondary px-8 py-4 rounded-full text-sm font-semibold text-white/80 w-full sm:w-auto text-center flex items-center justify-center gap-2">
                     View on GitHub
                     <iconify-icon icon="lucide:arrow-up-right" width="16"></iconify-icon>
                 </a>
@@ -520,7 +516,7 @@
             </p>
 
             <!-- Form -->
-            <form id="waitlistForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="return false;">
+            <div id="waitlistForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
                 <div class="relative flex-1">
                     <iconify-icon icon="lucide:at-sign" width="16" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/20"></iconify-icon>
                     <input
@@ -541,15 +537,15 @@
                     <iconify-icon icon="lucide:arrow-right" width="16" id="btnArrow"></iconify-icon>
                     <iconify-icon icon="lucide:rocket" width="18" id="btnRocket" class="hidden"></iconify-icon>
                 </button>
-            </form>
+            </div>
 
             <!-- Success Message -->
-            <div id="successMsg" class="hidden mt-8 flex flex-col items-center gap-3 animate-[fadeUp_0.5s_ease-out]">
+            <div id="successMsg" class="hidden mt-8 flex flex-col items-center gap-3" style="animation: fadeUp 0.5s ease-out">
                 <div class="w-14 h-14 rounded-full bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 border border-neon-blue/20 flex items-center justify-center" id="successIcon">
-                    <iconify-icon icon="lucide:rocket" width="28" class="text-neon-cyan"></iconify-icon>
+                    <iconify-icon icon="lucide:rocket" width="28" class="text-neon-cyan" id="successIconEl"></iconify-icon>
                 </div>
-                <p class="font-display font-semibold text-lg gradient-text-subtle">You're on the list!</p>
-                <p class="text-white/30 text-sm">We'll reach out when it's time to launch. 🚀</p>
+                <p class="font-display font-semibold text-lg gradient-text-subtle" id="successTitle">You're on the list!</p>
+                <p class="text-white/30 text-sm" id="successSubtext">We'll reach out when it's time to launch. 🚀</p>
             </div>
 
             <!-- Error Message -->
@@ -582,7 +578,7 @@
                 <div class="flex items-center gap-6">
                     <a href="#mission" class="text-xs text-white/25 hover:text-white/60 transition-colors">Mission</a>
                     <a href="#models" class="text-xs text-white/25 hover:text-white/60 transition-colors">Models</a>
-                    <a href="https://github.com" target="_blank" class="text-xs text-white/25 hover:text-white/60 transition-colors flex items-center gap-1">
+                    <a href="https://github.com/1ivihaandwivedi-lab/Orbit-1B-Agent" target="_blank" rel="noopener noreferrer" class="text-xs text-white/25 hover:text-white/60 transition-colors flex items-center gap-1">
                         GitHub <iconify-icon icon="lucide:arrow-up-right" width="10" class="opacity-50"></iconify-icon>
                     </a>
                     <a href="#waitlist" class="text-xs text-white/25 hover:text-white/60 transition-colors">Waitlist</a>
@@ -636,10 +632,10 @@
             menuIcon.setAttribute('icon', 'lucide:menu');
         }
 
-        // ---- Waitlist Form ----
+        // ---- Waitlist Form (sends to Vercel API) ----
         let submitted = false;
 
-        function handleWaitlist() {
+        async function handleWaitlist() {
             if (submitted) return;
 
             const email = document.getElementById('emailInput').value.trim();
@@ -651,10 +647,10 @@
             const btnRocket = document.getElementById('btnRocket');
             const submitBtn = document.getElementById('submitBtn');
 
-            // Reset
+            // Reset error
             errorMsg.classList.add('hidden');
 
-            // Validate
+            // Basic client-side validation
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!email) {
                 errorText.textContent = 'Please enter your email address.';
@@ -671,35 +667,61 @@
 
             // Loading state
             submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-80', 'pointer-events-none');
             btnText.textContent = 'Launching...';
             btnArrow.classList.add('hidden');
             btnRocket.classList.remove('hidden');
-            submitBtn.classList.add('opacity-80');
 
-            // Simulate API call
-            setTimeout(() => {
+            try {
+                // Send to Vercel serverless API
+                const response = await fetch('/api/waitlist', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Something went wrong.');
+                }
+
+                // Success!
                 submitted = true;
                 submitBtn.classList.remove('opacity-80');
                 submitBtn.classList.add('opacity-50', 'cursor-default');
-                btnText.textContent = 'You\'re in!';
+                btnText.textContent = "You're in!";
                 btnRocket.classList.add('rocket-animate');
 
-                // Show success message
                 setTimeout(() => {
                     document.getElementById('waitlistForm').style.display = 'none';
                     successMsg.classList.remove('hidden');
-                    document.getElementById('successIcon').classList.add('rocket-animate');
 
-                    // Reset icon after animation
+                    if (data.alreadyExists) {
+                        document.getElementById('successTitle').textContent = "You're already on the list!";
+                        document.getElementById('successSubtext').textContent = "We'll reach out when it's time to launch. 🚀";
+                    }
+
                     setTimeout(() => {
-                        const icon = document.getElementById('successIcon');
-                        icon.classList.remove('rocket-animate');
-                        icon.querySelector('iconify-icon').setAttribute('icon', 'lucide:check-circle-2');
-                        icon.querySelector('iconify-icon').classList.remove('text-neon-cyan');
-                        icon.querySelector('iconify-icon').classList.add('text-emerald-400');
+                        const icon = document.getElementById('successIconEl');
+                        icon.setAttribute('icon', 'lucide:check-circle-2');
+                        icon.classList.remove('text-neon-cyan');
+                        icon.classList.add('text-emerald-400');
                     }, 1300);
                 }, 600);
-            }, 1500);
+
+            } catch (err) {
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-80', 'pointer-events-none');
+                btnText.textContent = 'Request Early Access';
+                btnArrow.classList.remove('hidden');
+                btnRocket.classList.add('hidden');
+
+                errorText.textContent = err.message || 'Something went wrong. Please try again.';
+                errorMsg.classList.remove('hidden');
+                shakeElement(document.getElementById('emailInput'));
+            }
         }
 
         function shakeElement(el) {
@@ -718,7 +740,7 @@
             setTimeout(() => el.classList.remove('border-red-500/40'), 1500);
         }
 
-        // Allow Enter key to submit
+        // Enter key submits
         document.getElementById('emailInput').addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 e.preventDefault();
@@ -726,7 +748,7 @@
             }
         });
 
-        // ---- Smooth scroll for anchor links ----
+        // ---- Smooth scroll ----
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 const target = document.querySelector(this.getAttribute('href'));
@@ -737,14 +759,12 @@
             });
         });
 
-        // ---- Header background on scroll ----
+        // ---- Header border on scroll ----
         const header = document.querySelector('header');
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.style.borderBottomColor = 'rgba(255,255,255,0.06)';
-            } else {
-                header.style.borderBottomColor = 'rgba(255,255,255,0.02)';
-            }
+            header.style.borderBottomColor = window.scrollY > 50
+                ? 'rgba(255,255,255,0.06)'
+                : 'rgba(255,255,255,0.02)';
         });
     </script>
 </body>

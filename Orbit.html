@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit AI — Accelerating the Next Generation of Small Tech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        void: {
+                            950: '#050510',
+                            900: '#0a0a1a',
+                            800: '#0f0f2e',
+                            700: '#161638',
+                            600: '#1e1e4a',
+                        },
+                        neon: {
+                            blue: '#3B82F6',
+                            purple: '#8B5CF6',
+                            cyan: '#22D3EE',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::selection {
+            background: rgba(139, 92, 246, 0.4);
+            color: #fff;
+        }
+
+        body {
+            background: #050510;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #22D3EE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-subtle {
+            background: linear-gradient(135deg, #93C5FD 0%, #C4B5FD 50%, #67E8F9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glow-border {
+            position: relative;
+        }
+
+        .glow-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.3), rgba(139,92,246,0.3), rgba(34,211,238,0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            transition: all 0.5s ease;
+        }
+
+        .glow-border:hover::before {
+            background: linear-gradient(135deg, rgba(59,130,246,0.7), rgba(139,92,246,0.7), rgba(34,211,238,0.4));
+            padding: 1.5px;
+        }
+
+        .glow-border:hover {
+            box-shadow: 0 0 30px rgba(59,130,246,0.15), 0 0 60px rgba(139,92,246,0.08);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: var(--max-opacity); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes rocket-launch {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            50% { transform: translateY(-30px) scale(1.2); opacity: 1; }
+            100% { transform: translateY(-80px) scale(0.5); opacity: 0; }
+        }
+
+        .rocket-animate {
+            animation: rocket-launch 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        .pulse-ring::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: inherit;
+            border: 2px solid currentColor;
+            animation: pulse-ring 2s ease-out infinite;
+        }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .dot-bg {
+            background-image: radial-gradient(rgba(139,92,246,0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 24px rgba(59,130,246,0.4), 0 0 48px rgba(139,92,246,0.2);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(16px) saturate(1.4);
+            -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        }
+
+        .orbit-line {
+            position: absolute;
+            border: 1px solid rgba(139,92,246,0.06);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .status-dot {
+            position: relative;
+        }
+
+        .status-dot::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -12px;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-curation::before {
+            background: #F59E0B;
+            box-shadow: 0 0 8px rgba(245,158,11,0.6);
+        }
+
+        .status-design::before {
+            background: #3B82F6;
+            box-shadow: 0 0 8px rgba(59,130,246,0.6);
+        }
+
+        .card-shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 40%,
+                rgba(255,255,255,0.02) 45%,
+                rgba(255,255,255,0.04) 50%,
+                rgba(255,255,255,0.02) 55%,
+                transparent 60%
+            );
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+            pointer-events: none;
+        }
+
+        .card-shine:hover::after {
+            transform: translateX(100%);
+        }
+
+        .alert-border {
+            background: linear-gradient(135deg, #0f0f2e, #161638);
+            position: relative;
+        }
+
+        .alert-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(34,211,238,0.4), rgba(139,92,246,0.4), rgba(59,130,246,0.2));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .mobile-menu {
+            transform: translateY(-100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body class="font-sans text-white antialiased overflow-x-hidden">
+
+    <!-- Stars Background -->
+    <div id="stars" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+
+    <!-- Grid Background -->
+    <div class="fixed inset-0 grid-bg pointer-events-none z-0" aria-hidden="true"></div>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 nav-blur bg-void-950/70 border-b border-white/[0.04]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[72px]">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-1 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+                        <iconify-icon icon="lucide:orbit" width="18" class="text-white"></iconify-icon>
+                    </div>
+                    <span class="font-display font-bold text-lg tracking-tight ml-1.5">
+                        <span class="text-white/60">[</span> ORBIT <span class="text-white/60">]</span> <span class="gradient-text-subtle">AI</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#mission" class="px-4 py-2 text-sm text-white/50 hover:text-white transition-colors duration-200 rounded-lg hover:bg-white/[0.03]">Mission</a>
+                    <a href="#models" class="px-4 py-2 text-sm text-white/50 hover:text-white transition-colors duration-200 rounded-lg hover:bg-white/[0.03]">Models</a>
+                    <a href="https://github.com" target="_blank" class="px-4 py-2 text-sm text-white/50 hover:text-white transition-colors duration-200 rounded-lg hover:bg-white/[0.03] flex items-center gap-1.5">
+                        GitHub
+                        <iconify-icon icon="lucide:arrow-up-right" width="13" class="opacity-50"></iconify-icon>
+                    </a>
+                    <a href="#waitlist" class="ml-3 btn-primary px-5 py-2.5 rounded-full text-sm font-semibold text-white">
+                        Join Waitlist
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="menuToggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white/[0.05] transition-colors" aria-label="Toggle menu">
+                    <iconify-icon icon="lucide:menu" width="22" class="text-white/70" id="menuIcon"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu md:hidden absolute top-full left-0 right-0 bg-void-950/95 nav-blur border-b border-white/[0.04]">
+            <div class="px-5 py-4 flex flex-col gap-1">
+                <a href="#mission" class="px-4 py-3 text-sm text-white/60 hover:text-white transition-colors rounded-lg hover:bg-white/[0.03]" onclick="closeMobileMenu()">Mission</a>
+                <a href="#models" class="px-4 py-3 text-sm text-white/60 hover:text-white transition-colors rounded-lg hover:bg-white/[0.03]" onclick="closeMobileMenu()">Models</a>
+                <a href="https://github.com" target="_blank" class="px-4 py-3 text-sm text-white/60 hover:text-white transition-colors rounded-lg hover:bg-white/[0.03] flex items-center gap-1.5">GitHub <iconify-icon icon="lucide:arrow-up-right" width="13" class="opacity-50"></iconify-icon></a>
+                <a href="#waitlist" class="mt-2 btn-primary px-5 py-3 rounded-full text-sm font-semibold text-white text-center" onclick="closeMobileMenu()">Join Waitlist</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="mission" class="relative min-h-screen flex items-center justify-center pt-24 pb-20 px-5 sm:px-8">
+        <!-- Hero Glows -->
+        <div class="hero-glow bg-neon-blue top-[10%] left-[15%]" aria-hidden="true"></div>
+        <div class="hero-glow bg-neon-purple top-[20%] right-[10%]" aria-hidden="true"></div>
+        <div class="hero-glow bg-neon-cyan bottom-[10%] left-[40%] w-[400px] h-[400px]" aria-hidden="true"></div>
+
+        <!-- Orbit Lines -->
+        <div class="orbit-line w-[500px] h-[500px] top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
+        <div class="orbit-line w-[700px] h-[700px] top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
+        <div class="orbit-line w-[900px] h-[900px] top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] mb-8 sm:mb-10">
+                <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
+                <span class="text-xs font-medium text-white/60 tracking-wide uppercase">Now Building the Future</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[0.95] mb-6 sm:mb-8">
+                Accelerating the<br>
+                <span class="gradient-text">Next Generation</span><br>
+                of Small Tech
+            </h1>
+
+            <!-- Subtext -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-white/40 leading-relaxed mb-10 sm:mb-12 font-light">
+                We fund API credits for startups, curate flawless datasets, and build hyper-polished, open-weight models designed to run efficiently anywhere.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#waitlist" class="btn-primary px-8 py-4 rounded-full text-sm font-semibold text-white w-full sm:w-auto text-center flex items-center justify-center gap-2">
+                    Get Free Credits
+                    <iconify-icon icon="lucide:zap" width="16"></iconify-icon>
+                </a>
+                <a href="https://github.com" target="_blank" class="btn-secondary px-8 py-4 rounded-full text-sm font-semibold text-white/80 w-full sm:w-auto text-center flex items-center justify-center gap-2">
+                    View on GitHub
+                    <iconify-icon icon="lucide:arrow-up-right" width="16"></iconify-icon>
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="mt-16 sm:mt-20 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg mx-auto">
+                <div class="text-center">
+                    <div class="font-display font-bold text-2xl sm:text-3xl gradient-text-subtle">3T</div>
+                    <div class="text-[11px] sm:text-xs text-white/30 mt-1 uppercase tracking-wider">Tokens</div>
+                </div>
+                <div class="text-center border-x border-white/[0.06]">
+                    <div class="font-display font-bold text-2xl sm:text-3xl gradient-text-subtle">2</div>
+                    <div class="text-[11px] sm:text-xs text-white/30 mt-1 uppercase tracking-wider">Models</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-display font-bold text-2xl sm:text-3xl gradient-text-subtle">∞</div>
+                    <div class="text-[11px] sm:text-xs text-white/30 mt-1 uppercase tracking-wider">Credits</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-[10px] text-white/20 uppercase tracking-widest">Scroll</span>
+            <iconify-icon icon="lucide:chevron-down" width="16" class="text-white/20"></iconify-icon>
+        </div>
+    </section>
+
+    <!-- ===================== MODELS ===================== -->
+    <section id="models" class="relative py-24 sm:py-32 px-5 sm:px-8">
+        <div class="max-w-5xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-14 sm:mb-20">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/[0.06] bg-white/[0.02] mb-5">
+                    <iconify-icon icon="lucide:cpu" width="13" class="text-neon-purple"></iconify-icon>
+                    <span class="text-[11px] font-semibold text-white/50 uppercase tracking-widest">Open-Weight Models</span>
+                </div>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight">
+                    Built for <span class="gradient-text">Efficiency</span>
+                </h2>
+                <p class="mt-4 text-white/30 text-sm sm:text-base max-w-lg mx-auto">
+                    Every parameter has purpose. Our models are architected from the ground up to deliver maximum capability at minimal compute.
+                </p>
+            </div>
+
+            <!-- Model Cards Grid -->
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Card 1: Orbit 8B Mini -->
+                <div class="glow-border card-shine rounded-2xl bg-void-800/60 border border-white/[0.04] p-7 sm:p-9 transition-all duration-500 cursor-default">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/10 border border-amber-500/20 flex items-center justify-center">
+                            <iconify-icon icon="lucide:sparkles" width="22" class="text-amber-400"></iconify-icon>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[11px] font-semibold text-amber-400 uppercase tracking-wider">
+                            8B Params
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl tracking-tight mb-2">Orbit 8B Mini</h3>
+                    <p class="text-white/35 text-sm leading-relaxed mb-6">
+                        Compact yet capable. Perfect for edge deployment, fine-tuning experiments, and latency-critical applications.
+                    </p>
+                    <div class="flex items-center gap-4 pt-5 border-t border-white/[0.05]">
+                        <div class="status-dot status-curation pl-4">
+                            <span class="text-xs font-semibold text-amber-400/90 uppercase tracking-wider">Dataset Curation</span>
+                        </div>
+                        <div class="ml-auto flex items-center gap-1.5 text-white/20">
+                            <iconify-icon icon="lucide:git-branch" width="13"></iconify-icon>
+                            <span class="text-[11px]">v0.1-dev</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Orbit 70B Flagship -->
+                <div class="glow-border card-shine rounded-2xl bg-void-800/60 border border-white/[0.04] p-7 sm:p-9 transition-all duration-500 cursor-default">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/10 border border-neon-blue/20 flex items-center justify-center">
+                            <iconify-icon icon="lucide:crown" width="22" class="text-neon-blue"></iconify-icon>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[11px] font-semibold text-blue-400 uppercase tracking-wider">
+                            70B Params
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl tracking-tight mb-2">Orbit 70B Flagship</h3>
+                    <p class="text-white/35 text-sm leading-relaxed mb-6">
+                        Our frontier model. Competes with the best closed-source models while remaining fully open-weight and commercially viable.
+                    </p>
+                    <div class="flex items-center gap-4 pt-5 border-t border-white/[0.05]">
+                        <div class="status-dot status-design pl-4">
+                            <span class="text-xs font-semibold text-blue-400/90 uppercase tracking-wider">Architecture Design</span>
+                        </div>
+                        <div class="ml-auto flex items-center gap-1.5 text-white/20">
+                            <iconify-icon icon="lucide:git-branch" width="13"></iconify-icon>
+                            <span class="text-[11px]">v0.0-concept</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FUTURE LAUNCH ALERT ===================== -->
+    <section class="relative py-20 sm:py-28 px-5 sm:px-8 dot-bg">
+        <div class="max-w-5xl mx-auto">
+            <div class="alert-border rounded-[24px] sm:rounded-[32px] p-8 sm:p-12 md:p-16 relative overflow-hidden">
+                <!-- Inner Glow -->
+                <div class="absolute top-0 right-0 w-[300px] h-[300px] bg-neon-cyan/5 rounded-full blur-[100px] pointer-events-none" aria-hidden="true"></div>
+                <div class="absolute bottom-0 left-0 w-[200px] h-[200px] bg-neon-purple/5 rounded-full blur-[80px] pointer-events-none" aria-hidden="true"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-14">
+                    <!-- Left: Icon -->
+                    <div class="flex-shrink-0">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-neon-cyan/20 to-neon-purple/10 border border-neon-cyan/20 flex items-center justify-center" style="animation: float 4s ease-in-out infinite">
+                            <iconify-icon icon="lucide:rocket" width="32" class="text-neon-cyan"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Right: Content -->
+                    <div class="flex-1">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/15 mb-4">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                            <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">Coming Soon</span>
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight mb-3">
+                            Orbit 1B <span class="gradient-text">Agentic</span>
+                        </h2>
+                        <p class="text-white/35 text-sm sm:text-base leading-relaxed max-w-xl">
+                            An ultra-fast, local agentic model trained on <span class="text-white/70 font-semibold">3 Trillion</span> highly polished tokens — designed to run <span class="text-white/70 font-semibold">completely offline</span> on phones and laptops. Agentic reasoning at the edge.
+                        </p>
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.06] text-[11px] text-white/40 font-medium">Offline-First</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.06] text-[11px] text-white/40 font-medium">Agentic Reasoning</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.06] text-[11px] text-white/40 font-medium">3T Tokens</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.06] text-[11px] text-white/40 font-medium">Mobile-Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== WAITLIST ===================== -->
+    <section id="waitlist" class="relative py-24 sm:py-32 px-5 sm:px-8">
+        <!-- Glow -->
+        <div class="hero-glow bg-neon-purple top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] opacity-10" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/[0.06] bg-white/[0.02] mb-5">
+                <iconify-icon icon="lucide:mail" width="13" class="text-neon-blue"></iconify-icon>
+                <span class="text-[11px] font-semibold text-white/50 uppercase tracking-widest">Early Access</span>
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight mb-4">
+                Join the <span class="gradient-text">Orbit</span>
+            </h2>
+            <p class="text-white/30 text-sm sm:text-base mb-10 max-w-md mx-auto">
+                Be the first to access free API credits, test our models, and shape the future of efficient AI.
+            </p>
+
+            <!-- Form -->
+            <form id="waitlistForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="return false;">
+                <div class="relative flex-1">
+                    <iconify-icon icon="lucide:at-sign" width="16" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/20"></iconify-icon>
+                    <input
+                        type="email"
+                        id="emailInput"
+                        placeholder="you@company.com"
+                        required
+                        class="w-full bg-void-800/80 border border-white/[0.08] rounded-xl sm:rounded-2xl pl-11 pr-4 py-4 text-sm text-white focus:outline-none focus:border-neon-blue/40 focus:ring-2 focus:ring-neon-blue/10 transition-all duration-300 placeholder:text-white/20"
+                    >
+                </div>
+                <button
+                    type="button"
+                    id="submitBtn"
+                    onclick="handleWaitlist()"
+                    class="btn-primary px-7 py-4 rounded-xl sm:rounded-2xl text-sm font-semibold text-white whitespace-nowrap flex items-center justify-center gap-2 min-w-[180px]"
+                >
+                    <span id="btnText">Request Early Access</span>
+                    <iconify-icon icon="lucide:arrow-right" width="16" id="btnArrow"></iconify-icon>
+                    <iconify-icon icon="lucide:rocket" width="18" id="btnRocket" class="hidden"></iconify-icon>
+                </button>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMsg" class="hidden mt-8 flex flex-col items-center gap-3 animate-[fadeUp_0.5s_ease-out]">
+                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 border border-neon-blue/20 flex items-center justify-center" id="successIcon">
+                    <iconify-icon icon="lucide:rocket" width="28" class="text-neon-cyan"></iconify-icon>
+                </div>
+                <p class="font-display font-semibold text-lg gradient-text-subtle">You're on the list!</p>
+                <p class="text-white/30 text-sm">We'll reach out when it's time to launch. 🚀</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMsg" class="hidden mt-4">
+                <p class="text-red-400/80 text-sm flex items-center justify-center gap-2">
+                    <iconify-icon icon="lucide:alert-circle" width="14"></iconify-icon>
+                    <span id="errorText">Please enter a valid email address.</span>
+                </p>
+            </div>
+
+            <p class="mt-6 text-[11px] text-white/15">No spam. Unsubscribe anytime. We respect your inbox.</p>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="border-t border-white/[0.04] py-12 sm:py-16 px-5 sm:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+                        <iconify-icon icon="lucide:orbit" width="15" class="text-white"></iconify-icon>
+                    </div>
+                    <span class="font-display font-bold text-sm tracking-tight">
+                        <span class="text-white/40">[</span> ORBIT <span class="text-white/40">]</span> <span class="gradient-text-subtle">AI</span>
+                    </span>
+                </div>
+
+                <!-- Links -->
+                <div class="flex items-center gap-6">
+                    <a href="#mission" class="text-xs text-white/25 hover:text-white/60 transition-colors">Mission</a>
+                    <a href="#models" class="text-xs text-white/25 hover:text-white/60 transition-colors">Models</a>
+                    <a href="https://github.com" target="_blank" class="text-xs text-white/25 hover:text-white/60 transition-colors flex items-center gap-1">
+                        GitHub <iconify-icon icon="lucide:arrow-up-right" width="10" class="opacity-50"></iconify-icon>
+                    </a>
+                    <a href="#waitlist" class="text-xs text-white/25 hover:text-white/60 transition-colors">Waitlist</a>
+                </div>
+
+                <!-- Copyright -->
+                <p class="text-[11px] text-white/15">© 2025 Orbit AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script>
+        // ---- Star Field Generator ----
+        function generateStars() {
+            const container = document.getElementById('stars');
+            const count = window.innerWidth < 768 ? 60 : 120;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', (3 + Math.random() * 6) + 's');
+                star.style.setProperty('--max-opacity', (0.2 + Math.random() * 0.5).toString());
+                star.style.animationDelay = (Math.random() * 5) + 's';
+                if (Math.random() > 0.85) {
+                    star.style.width = '3px';
+                    star.style.height = '3px';
+                    star.style.boxShadow = '0 0 4px rgba(139,92,246,0.3)';
+                }
+                container.appendChild(star);
+            }
+        }
+        generateStars();
+
+        // ---- Mobile Menu ----
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        let menuOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open', menuOpen);
+            menuIcon.setAttribute('icon', menuOpen ? 'lucide:x' : 'lucide:menu');
+        });
+
+        function closeMobileMenu() {
+            menuOpen = false;
+            mobileMenu.classList.remove('open');
+            menuIcon.setAttribute('icon', 'lucide:menu');
+        }
+
+        // ---- Waitlist Form ----
+        let submitted = false;
+
+        function handleWaitlist() {
+            if (submitted) return;
+
+            const email = document.getElementById('emailInput').value.trim();
+            const errorMsg = document.getElementById('errorMsg');
+            const errorText = document.getElementById('errorText');
+            const successMsg = document.getElementById('successMsg');
+            const btnText = document.getElementById('btnText');
+            const btnArrow = document.getElementById('btnArrow');
+            const btnRocket = document.getElementById('btnRocket');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Reset
+            errorMsg.classList.add('hidden');
+
+            // Validate
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                errorText.textContent = 'Please enter your email address.';
+                errorMsg.classList.remove('hidden');
+                shakeElement(document.getElementById('emailInput'));
+                return;
+            }
+            if (!emailRegex.test(email)) {
+                errorText.textContent = 'Please enter a valid email address.';
+                errorMsg.classList.remove('hidden');
+                shakeElement(document.getElementById('emailInput'));
+                return;
+            }
+
+            // Loading state
+            submitBtn.disabled = true;
+            btnText.textContent = 'Launching...';
+            btnArrow.classList.add('hidden');
+            btnRocket.classList.remove('hidden');
+            submitBtn.classList.add('opacity-80');
+
+            // Simulate API call
+            setTimeout(() => {
+                submitted = true;
+                submitBtn.classList.remove('opacity-80');
+                submitBtn.classList.add('opacity-50', 'cursor-default');
+                btnText.textContent = 'You\'re in!';
+                btnRocket.classList.add('rocket-animate');
+
+                // Show success message
+                setTimeout(() => {
+                    document.getElementById('waitlistForm').style.display = 'none';
+                    successMsg.classList.remove('hidden');
+                    document.getElementById('successIcon').classList.add('rocket-animate');
+
+                    // Reset icon after animation
+                    setTimeout(() => {
+                        const icon = document.getElementById('successIcon');
+                        icon.classList.remove('rocket-animate');
+                        icon.querySelector('iconify-icon').setAttribute('icon', 'lucide:check-circle-2');
+                        icon.querySelector('iconify-icon').classList.remove('text-neon-cyan');
+                        icon.querySelector('iconify-icon').classList.add('text-emerald-400');
+                    }, 1300);
+                }, 600);
+            }, 1500);
+        }
+
+        function shakeElement(el) {
+            el.style.transition = 'transform 0.08s ease';
+            const shakes = [8, -8, 6, -6, 3, -3, 0];
+            let i = 0;
+            const interval = setInterval(() => {
+                el.style.transform = `translateX(${shakes[i]}px)`;
+                i++;
+                if (i >= shakes.length) {
+                    clearInterval(interval);
+                    el.style.transform = '';
+                }
+            }, 60);
+            el.classList.add('border-red-500/40');
+            setTimeout(() => el.classList.remove('border-red-500/40'), 1500);
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('emailInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleWaitlist();
+            }
+        });
+
+        // ---- Smooth scroll for anchor links ----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ---- Header background on scroll ----
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.borderBottomColor = 'rgba(255,255,255,0.06)';
+            } else {
+                header.style.borderBottomColor = 'rgba(255,255,255,0.02)';
+            }
+        });
+    </script>
+</body>
+</html>
